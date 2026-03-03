@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="אריה גולדמן — מומחה ERP, SQL, BI ואינטגרציות. מהנדס תעשיה וניהול עם ניסיון רב ביישום מערכות ERP, ניתוח נתונים ואוטומציה.">
+    <meta name="keywords" content="ERP Implementation, SQL Developer, BI Developer, Data Analysis, Excel Automation, Systems Integration, אריה גולדמן">
+    <title>אריה גולדמן | מומחה ERP | SQL | BI | אוטומציה</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ── Base ── */
+        *, *::before, *::after { font-family: 'Heebo', sans-serif; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { direction: rtl; text-align: right; background: #f5f7fa; color: #111827; margin: 0; }
+
+        /* ── Navbar ── */
+        #navbar {
+            background: rgba(8, 15, 30, 0.96);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+        .nav-link {
+            color: rgba(255,255,255,0.72);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color .2s;
+            position: relative;
+            padding-bottom: 3px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 0;
+            width: 0; height: 2px;
+            background: #3b82f6;
+            transition: width .3s;
+        }
+        .nav-link:hover, .nav-link.active { color: #fff; }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+        /* ── Hero ── */
+        #home {
+            background: linear-gradient(160deg, #080f1e 0%, #0d2145 55%, #080f1e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        #home::before {
+            content: '';
+            position: absolute;
+            top: -20%; right: -10%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        #home::after {
+            content: '';
+            position: absolute;
+            bottom: -10%; left: -5%;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* ── Profile photo ── */
+        .photo-wrap {
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, #2563eb 0%, #60a5fa 50%, #1e40af 100%);
+            flex-shrink: 0;
+        }
+        .photo-wrap img {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+        }
+
+        /* ── Badges ── */
+        .badge-hero {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: rgba(37,99,235,0.18);
+            border: 1px solid rgba(59,130,246,0.35);
+            color: #93c5fd;
+            border-radius: 30px;
+            padding: 5px 15px;
+            font-size: 12px; font-weight: 700;
+            letter-spacing: .4px;
+            text-transform: uppercase;
+        }
+        .badge-section {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #2563eb;
+            border-radius: 30px;
+            padding: 5px 14px;
+            font-size: 12px; font-weight: 700;
+            letter-spacing: .3px;
+        }
+
+        /* ── Buttons ── */
+        .btn-blue {
+            display: inline-flex; align-items: center; gap: 9px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff;
+            padding: 13px 26px;
+            border-radius: 12px;
+            font-size: 15px; font-weight: 700;
+            text-decoration: none;
+            transition: all .25s;
+            border: none; cursor: pointer;
+        }
+        .btn-blue:hover {
+            background: linear-gradient(135deg, #1d4ed8, #1e40af);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(37,99,235,.45);
+        }
+        .btn-ghost {
+            display: inline-flex; align-items: center; gap: 9px;
+            background: transparent;
+            color: #fff;
+            padding: 12px 26px;
+            border-radius: 12px;
+            font-size: 15px; font-weight: 700;
+            text-decoration: none;
+            transition: all .25s;
+            border: 2px solid rgba(255,255,255,.3);
+        }
+        .btn-ghost:hover {
+            background: rgba(255,255,255,.08);
+            border-color: rgba(255,255,255,.7);
+        }
+
+        /* ── Stat pill ── */
+        .stat-pill {
+            background: rgba(255,255,255,.07);
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 14px;
+            padding: 14px 20px;
+            text-align: center;
+        }
+
+        /* ── Section title ── */
+        .section-line {
+            width: 52px; height: 4px;
+            background: linear-gradient(90deg, #2563eb, #60a5fa);
+            border-radius: 2px;
+        }
+
+        /* ── Card base ── */
+        .card {
+            background: #fff;
+            border-radius: 18px;
+            border: 1px solid #e8edf5;
+            box-shadow: 0 2px 12px rgba(0,0,0,.06);
+            transition: transform .3s, box-shadow .3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 44px rgba(0,0,0,.11);
+        }
+
+        /* ── Icon box ── */
+        .icon-box {
+            width: 48px; height: 48px;
+            border-radius: 13px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* ── Tech tag ── */
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px; font-weight: 700;
+            background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe;
+        }
+
+        /* ── Result badge ── */
+        .result {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px; font-weight: 700;
+            white-space: nowrap;
+            background: #dcfce7; color: #166534; border: 1px solid #bbf7d0;
+        }
+
+        /* ── Contact card ── */
+        .contact-card {
+            background: #fff;
+            border-radius: 18px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 18px rgba(0,0,0,.07);
+            padding: 28px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            transition: all .3s;
+        }
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 40px rgba(0,0,0,.13);
+        }
+
+        /* ── Fade-in ── */
+        .fi {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity .55s ease, transform .55s ease;
+        }
+        .fi.show { opacity: 1; transform: translateY(0); }
+
+        /* ── Horizontal expertise card ── */
+        .exp-card {
+            display: flex; align-items: flex-start; gap: 16px;
+            background: #fff;
+            border-radius: 18px;
+            border: 1px solid #e8edf5;
+            box-shadow: 0 2px 12px rgba(0,0,0,.055);
+            padding: 22px 24px;
+            transition: transform .3s, box-shadow .3s;
+        }
+        .exp-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(0,0,0,.1);
+        }
+
+        /* ── Project card top stripe ── */
+        .stripe { height: 5px; border-radius: 18px 18px 0 0; }
+
+        /* Stripes */
+        .s-blue   { background: linear-gradient(90deg, #2563eb, #60a5fa); }
+        .s-green  { background: linear-gradient(90deg, #16a34a, #4ade80); }
+        .s-purple { background: linear-gradient(90deg, #7c3aed, #c084fc); }
+        .s-orange { background: linear-gradient(90deg, #ea580c, #fb923c); }
+
+        /* Result variants */
+        .r-purple { background:#faf5ff; color:#7c3aed; border-color:#ddd6fe; }
+        .r-orange { background:#fff7ed; color:#ea580c; border-color:#fed7aa; }
+
+        /* Tag variants */
+        .t-green  { background:#f0fdf4; color:#16a34a; border-color:#bbf7d0; }
+        .t-purple { background:#faf5ff; color:#7c3aed; border-color:#ddd6fe; }
+        .t-orange { background:#fff7ed; color:#ea580c; border-color:#fed7aa; }
+    </style>
+</head>
+
+<body>
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  NAVBAR                                      ║
+     ╚══════════════════════════════════════════════╝ -->
+<nav id="navbar" class="fixed top-0 right-0 left-0 z-50">
+    <div class="max-w-5xl mx-auto px-5 py-3.5 flex items-center justify-between">
+
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-2.5 no-underline">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
+                 style="background:linear-gradient(135deg,#2563eb,#1d4ed8);">
+                <span class="text-white font-black" style="font-size:10px;">ERP</span>
+            </div>
+            <div>
+                <div class="text-white font-bold leading-tight" style="font-size:15px;">אריה גולדמן</div>
+                <div class="text-blue-400" style="font-size:10px; font-weight:600;">ERP Expert</div>
+            </div>
+        </a>
+
+        <!-- Desktop -->
+        <div class="hidden md:flex items-center gap-7">
+            <a href="#about"     class="nav-link">אודות</a>
+            <a href="#expertise" class="nav-link">מומחיות</a>
+            <a href="#projects"  class="nav-link">פרויקטים</a>
+            <a href="#contact"   class="btn-blue" style="padding:9px 20px;font-size:13px;">צור קשר</a>
+        </div>
+
+        <!-- Hamburger -->
+        <button id="ham" class="md:hidden text-white p-2 text-lg" aria-label="תפריט">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- Mobile dropdown -->
+    <div id="mob-menu" class="hidden md:hidden border-t"
+         style="border-color:rgba(255,255,255,.08); background:rgba(8,15,30,.98);">
+        <div class="max-w-5xl mx-auto px-5 py-2 flex flex-col">
+            <a href="#about"     class="nav-link py-3.5 border-b" style="border-color:rgba(255,255,255,.08);">אודות</a>
+            <a href="#expertise" class="nav-link py-3.5 border-b" style="border-color:rgba(255,255,255,.08);">מומחיות</a>
+            <a href="#projects"  class="nav-link py-3.5 border-b" style="border-color:rgba(255,255,255,.08);">פרויקטים</a>
+            <a href="#contact"   class="nav-link py-3.5">צור קשר</a>
+        </div>
+    </div>
+</nav>
+
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  HERO                                        ║
+     ╚══════════════════════════════════════════════╝ -->
+<section id="home">
+    <div class="max-w-5xl mx-auto px-5 py-16 md:py-20 relative z-10">
+
+        <!-- Two-column on desktop, stacked on mobile -->
+        <div class="flex flex-col md:flex-row md:items-center gap-10 md:gap-16">
+
+            <!-- TEXT — right column in RTL -->
+            <div class="flex-1">
+                <div class="badge-hero mb-5">
+                    <i class="fas fa-award" style="font-size:11px;"></i>
+                    Industrial Engineer &amp; Management
+                </div>
+
+                <h1 class="text-white font-black leading-tight mb-3"
+                    style="font-size: clamp(2.6rem, 6vw, 4rem); line-height:1.12;">
+                    מומחה מערכות ERP<br>
+                    <span style="color:#60a5fa;">&amp; ניתוח נתונים</span>
+                </h1>
+
+                <p class="mb-6" style="color:rgba(255,255,255,.55); font-size:14px; font-weight:500;">
+                    ERP Expert &nbsp;|&nbsp; SQL &nbsp;|&nbsp; BI &nbsp;|&nbsp; Automation
+                </p>
+
+                <p class="mb-8 leading-relaxed"
+                   style="color:rgba(255,255,255,.7); font-size:15px; max-width:480px;">
+                    מהנדס תעשיה וניהול עם ניסיון נרחב ביישום מערכות ERP, ניתוח נתונים,
+                    בניית דשבורדים ואוטומציה של תהליכים ארגוניים.
+                </p>
+
+                <!-- Stats row -->
+                <div class="flex gap-3 mb-8 flex-wrap">
+                    <div class="stat-pill">
+                        <div class="text-white font-black text-xl">10+</div>
+                        <div style="color:rgba(255,255,255,.45); font-size:11px; margin-top:2px;">שנות ניסיון</div>
+                    </div>
+                    <div class="stat-pill">
+                        <div class="text-white font-black text-xl">50+</div>
+                        <div style="color:rgba(255,255,255,.45); font-size:11px; margin-top:2px;">פרויקטים</div>
+                    </div>
+                    <div class="stat-pill">
+                        <div class="text-white font-black text-xl">30+</div>
+                        <div style="color:rgba(255,255,255,.45); font-size:11px; margin-top:2px;">ארגונים</div>
+                    </div>
+                </div>
+
+                <!-- CTAs -->
+                <div class="flex flex-wrap gap-3">
+                    <a href="#contact" class="btn-blue">
+                        <i class="fas fa-envelope" style="font-size:13px;"></i>
+                        צור קשר
+                    </a>
+                    <a href="#projects" class="btn-ghost">
+                        <i class="fas fa-th-large" style="font-size:13px;"></i>
+                        לצפייה בפרויקטים
+                    </a>
+                </div>
+            </div>
+
+            <!-- PHOTO — left column in RTL -->
+            <div class="flex justify-center md:justify-start flex-shrink-0">
+                <div class="photo-wrap" style="width:210px;height:210px;">
+                    <img src="profile.png" alt="אריה גולדמן">
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scroll cue -->
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white animate-bounce"
+         style="opacity:.3;">
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  ABOUT                                       ║
+     ╚══════════════════════════════════════════════╝ -->
+<section id="about" class="py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-5">
+
+        <div class="flex flex-col md:flex-row gap-14 items-center">
+
+            <!-- LEFT: strengths card -->
+            <div class="w-full md:w-5/12 fi">
+                <!-- gradient border wrapper -->
+                <div class="rounded-2xl p-px"
+                     style="background:linear-gradient(135deg,#2563eb 0%,#60a5fa 50%,#1e3a5f 100%);">
+                    <div class="bg-white rounded-2xl p-7">
+                        <div class="flex items-center gap-2 mb-5 pb-4"
+                             style="border-bottom:1px solid #f1f5f9;">
+                            <i class="fas fa-star" style="color:#2563eb; font-size:13px;"></i>
+                            <span class="font-bold" style="color:#0a1628; font-size:14px;">נקודות חוזק</span>
+                        </div>
+
+                        <div style="display:flex; flex-direction:column; gap:18px;">
+
+                            <div class="flex items-center gap-3">
+                                <div class="icon-box" style="background:#eff6ff;">
+                                    <i class="fas fa-server" style="color:#2563eb; font-size:14px;"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold" style="font-size:13px; color:#1e293b;">
+                                        ניסיון ב-ERP מובילים
+                                    </div>
+                                    <div style="font-size:11px; color:#94a3b8; margin-top:2px;">Priority, SAP, Oracle</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <div class="icon-box" style="background:#eff6ff;">
+                                    <i class="fas fa-database" style="color:#2563eb; font-size:14px;"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold" style="font-size:13px; color:#1e293b;">
+                                        שליטה מלאה ב-SQL ו-Power BI
+                                    </div>
+                                    <div style="font-size:11px; color:#94a3b8; margin-top:2px;">שאילתות מורכבות, אוטומציה ואנליטיקה</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <div class="icon-box" style="background:#eff6ff;">
+                                    <i class="fas fa-chart-bar" style="color:#2563eb; font-size:14px;"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold" style="font-size:13px; color:#1e293b;">
+                                        בניית דשבורדים ב-Tableau ו-Power BI
+                                    </div>
+                                    <div style="font-size:11px; color:#94a3b8; margin-top:2px;">ויזואליזציה ותובנות לקבלת החלטות</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <div class="icon-box" style="background:#eff6ff;">
+                                    <i class="fas fa-plug" style="color:#2563eb; font-size:14px;"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold" style="font-size:13px; color:#1e293b;">
+                                        אינטגרציות ו-API
+                                    </div>
+                                    <div style="font-size:11px; color:#94a3b8; margin-top:2px;">חיבורים בין מערכות, טעינה אוטומטית</div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: bio -->
+            <div class="flex-1 fi">
+                <div class="badge-section mb-4">
+                    <i class="fas fa-user" style="font-size:10px;"></i>
+                    קצת עליי
+                </div>
+                <h2 class="font-black mb-1" style="font-size:2rem; color:#080f1e; line-height:1.2;">
+                    מביא ערך עסקי
+                </h2>
+                <h2 class="font-black mb-5" style="font-size:2rem; color:#2563eb; line-height:1.2;">
+                    דרך טכנולוגיה חכמה
+                </h2>
+                <div class="section-line mb-6"></div>
+                <p class="leading-relaxed mb-5" style="color:#475569; font-size:15px;">
+                    מהנדס תעשיה וניהול עם מעל 10 שנות ניסיון ביישום מערכות ERP, ניתוח נתונים
+                    וייעול תהליכים ארגוניים. עבדתי עם ארגונים גדולים במגזר הציבורי והעסקי,
+                    ומכיר לעומק את האתגרים הטכנולוגיים והתפעוליים של ניהול מידע מודרני.
+                </p>
+                <p class="leading-relaxed mb-8" style="color:#475569; font-size:15px;">
+                    התמחותי: לקחת תהליכים מורכבים ולהפוך אותם לפתרונות פשוטים, מדידים
+                    ואוטומטיים — בין אם מדובר בהסבת נתונים, בניית דשבורד מנהלים, או חיבור
+                    בין מערכות שלא "מדברות" אחת עם השנייה.
+                </p>
+                <a href="#contact" class="btn-blue">
+                    <i class="fas fa-calendar-alt" style="font-size:13px;"></i>
+                    קבע שיחת היכרות
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  EXPERTISE                                   ║
+     ╚══════════════════════════════════════════════╝ -->
+<section id="expertise" style="background:#f0f4f9;" class="py-20">
+    <div class="max-w-5xl mx-auto px-5">
+
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <div class="badge-section mb-4" style="margin:0 auto 16px; width:fit-content;">
+                <i class="fas fa-cog" style="font-size:10px;"></i>
+                תחומי מומחיות
+            </div>
+            <h2 class="font-black mb-3" style="font-size:1.9rem; color:#080f1e;">
+                מה אני מביא לארגון שלכם
+            </h2>
+            <div class="section-line" style="margin:0 auto 12px;"></div>
+            <p style="color:#64748b; font-size:14px; max-width:480px; margin:0 auto;">
+                שילוב ייחודי של הנדסת תעשיה, טכנולוגיית מידע ועולמות BI
+            </p>
+        </div>
+
+        <!-- Vertical stacked expertise cards — matching screen.png style -->
+        <div style="display:flex; flex-direction:column; gap:14px;">
+
+            <!-- ERP -->
+            <div class="exp-card fi">
+                <div class="icon-box" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);">
+                    <i class="fas fa-cogs" style="color:#2563eb; font-size:18px;"></i>
+                </div>
+                <div class="flex-1">
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                        <h3 class="font-bold" style="font-size:15px; color:#080f1e;">הטמעת ERP</h3>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <span class="tag">Priority</span>
+                            <span class="tag">SAP</span>
+                            <span class="tag">Oracle</span>
+                        </div>
+                    </div>
+                    <p style="color:#64748b; font-size:13px; line-height:1.6; margin:0;">
+                        יישום והטמעה מקצה לקצה, קסטומיזציה של מודולים לוגיסטיים ופיננסיים,
+                        אפיון תהליכים עסקיים והדרכת משתמשים.
+                    </p>
+                </div>
+            </div>
+
+            <!-- SQL -->
+            <div class="exp-card fi">
+                <div class="icon-box" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);">
+                    <i class="fas fa-database" style="color:#16a34a; font-size:18px;"></i>
+                </div>
+                <div class="flex-1">
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                        <h3 class="font-bold" style="font-size:15px; color:#080f1e;">נתונים ו-SQL</h3>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <span class="tag t-green">SQL Server</span>
+                            <span class="tag t-green">Excel</span>
+                            <span class="tag t-green">DTW</span>
+                        </div>
+                    </div>
+                    <p style="color:#64748b; font-size:13px; line-height:1.6; margin:0;">
+                        כתיבת שאילתות מורכבות, בניית דוחות מתקדמים, ניתוח נתונים,
+                        Power Query ואופטימיזציה של מסדי נתונים ארגוניים.
+                    </p>
+                </div>
+            </div>
+
+            <!-- BI -->
+            <div class="exp-card fi">
+                <div class="icon-box" style="background:linear-gradient(135deg,#faf5ff,#ede9fe);">
+                    <i class="fas fa-chart-bar" style="color:#7c3aed; font-size:18px;"></i>
+                </div>
+                <div class="flex-1">
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                        <h3 class="font-bold" style="font-size:15px; color:#080f1e;">BI ודשבורדים</h3>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <span class="tag t-purple">Power BI</span>
+                            <span class="tag t-purple">Tableau</span>
+                            <span class="tag t-purple">Power Query</span>
+                        </div>
+                    </div>
+                    <p style="color:#64748b; font-size:13px; line-height:1.6; margin:0;">
+                        בניית דשבורדים ארגוניים, ויזואליזציה של נתונים לקבלת החלטות,
+                        אוטומציה של דוחות תקופתיים ועבודה מול מערכות BI ארגוניות.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Integrations -->
+            <div class="exp-card fi">
+                <div class="icon-box" style="background:linear-gradient(135deg,#fff7ed,#ffedd5);">
+                    <i class="fas fa-plug" style="color:#ea580c; font-size:18px;"></i>
+                </div>
+                <div class="flex-1">
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                        <h3 class="font-bold" style="font-size:15px; color:#080f1e;">אינטגרציות</h3>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <span class="tag t-orange">API</span>
+                            <span class="tag t-orange">CSV</span>
+                            <span class="tag t-orange">ETL</span>
+                        </div>
+                    </div>
+                    <p style="color:#64748b; font-size:13px; line-height:1.6; margin:0;">
+                        ממשקים בין מערכות, טעינת נתונים אוטומטית, עבודה עם CSV, SQL
+                        וכלי הסבות לחיבור בין מערכות שלא "מדברות" אחת עם השנייה.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  PROJECTS                                    ║
+     ╚══════════════════════════════════════════════╝ -->
+<section id="projects" class="py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-5">
+
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <div class="badge-section mb-4" style="margin:0 auto 16px; width:fit-content;">
+                <i class="fas fa-briefcase" style="font-size:10px;"></i>
+                עבודות נבחרות
+            </div>
+            <h2 class="font-black mb-3" style="font-size:1.9rem; color:#080f1e;">פרויקטים מובילים</h2>
+            <div class="section-line" style="margin:0 auto 12px;"></div>
+            <p style="color:#64748b; font-size:14px; max-width:420px; margin:0 auto;">
+                תוצאות מדידות ופתרונות שעשו הבדל אמיתי בשטח
+            </p>
+        </div>
+
+        <!-- 2×2 grid -->
+        <div class="grid md:grid-cols-2 gap-6">
+
+            <!-- P1 -->
+            <div class="card fi" style="overflow:hidden;">
+                <div class="stripe s-blue"></div>
+                <div class="p-7">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="icon-box" style="background:#eff6ff;">
+                            <i class="fas fa-chart-pie" style="color:#2563eb;"></i>
+                        </div>
+                        <span class="result">
+                            <i class="fas fa-clock" style="font-size:10px;"></i>
+                            חיסכון 15 שעות/חודש
+                        </span>
+                    </div>
+                    <h3 class="font-black mb-4" style="font-size:16px; color:#080f1e;">דשבורד תקציבי ארגוני</h3>
+                    <div class="mb-3">
+                        <p style="font-size:10px; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px;">האתגר</p>
+                        <p style="color:#475569; font-size:13px; line-height:1.6; margin:0;">
+                            ארגון ציבורי הפיק דוחות תקציב ידניים בכל חודש — תהליך שגוזל שעות ומועד לשגיאות.
+                        </p>
+                    </div>
+                    <div class="mb-5">
+                        <p style="font-size:10px; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px;">הפתרון</p>
+                        <p style="color:#475569; font-size:13px; line-height:1.6; margin:0;">
+                            מנגנון Power Query אוטומטי המתחבר ישירות ל-ERP ומפיק דשבורד מעודכן בלחיצת כפתור.
+                        </p>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                        <span class="tag">ERP</span>
+                        <span class="tag">Excel</span>
+                        <span class="tag">Power Query</span>
+                        <span class="tag">SQL</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- P2 -->
+            <div class="card fi" style="overflow:hidden;">
+                <div class="stripe s-green"></div>
+                <div class="p-7">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="icon-box" style="background:#f0fdf4;">
+                            <i class="fas fa-exchange-alt" style="color:#16a34a;"></i>
+                        </div>
+                        <span class="result">
+                            <i class="fas fa-check-circle" style="font-size:10px;"></i>
+                            צמצום שגיאות 80%
+                        </span>
+                    </div>
+                    <h3 class="font-black mb-4" style="font-size:16px; color:#080f1e;">אינטגרציה מול ספקים</h3>
+                    <div class="mb-3">
+                        <p style="font-size:10px; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px;">האתגר</p>
+                        <p style="color:#475569; font-size:13px; line-height:1.6; margin:0;">
+                            חברה עם עשרות ספקים הזינה נתונים ידניים מכל ספק ל-ERP — שגוזל זמן ומלא שגיאות.
+                        </p>
+                    </div>
+                    <div class="mb-5">
+                        <p style="font-size:10px; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px;">הפתרון</p>
+                        <p style="color:#475569; font-size:13px; line-height:1.6; margin:0;">
+                            ממשק API שמחבר בין מערכות הספקים לבין ה-ERP הארגוני עם טעינה אוטומטית יומית.
+                        </p>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                        <span class="tag t-green">ERP</span>
+                        <span class="tag t-green">SQL</span>
+                        <span class="tag t-green">API</span>
+                        <span class="tag t-green">ETL</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- P3 -->
+            <div class="card fi" style="overflow:hidden;">
+                <div class="stripe s-purple"></div>
+                <div class="p-7">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="icon-box" style="background:#faf5ff;">
+                            <i class="fas fa-database" style="color:#7c3aed;"></i>
+                        </div>
+                        <span class="result r-purple">
+                            <i class="fas fa-server" style="font-size:10px;"></i>
+                            50K+ רשומות
+                        </span>
+                    </div>
+                    <h3 class="font-black mb-4" style="font-size:16px; color:#080f1e;">הסבת נתונים ארגונית</h3>
+                    <div class="mb-3">
+                        <p style="font-size:10px; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px;">האתגר</p>
+                        <p style="color:#475569; font-size:13px; line-height:1.6; margin:0;">
+                            מעבר ממערכת ERP ישנה לחדשה עם 50,000+ רשומות שנדרש להסב ללא אובדן מידע.
+                        </p>
+                    </div>
+                    <div class="mb-5">
+                        <p style="font-size:10px; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px;">הפתרון</p>
+                        <p style="color:#475569; font-size:13px; line-height:1.6; margin:0;">
+                            תהליך הסבה מבוסס SQL ו-DTW עם ולידציות אוטומטיות, בדיקות שלמות וניקוי נתונים מקדים.
+                        </p>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                        <span class="tag t-purple">SQL</span>
+                        <span class="tag t-purple">DTW</span>
+                        <span class="tag t-purple">Excel</span>
+                        <span class="tag t-purple">ERP</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- P4 -->
+            <div class="card fi" style="overflow:hidden;">
+                <div class="stripe s-orange"></div>
+                <div class="p-7">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="icon-box" style="background:#fff7ed;">
+                            <i class="fas fa-chart-line" style="color:#ea580c;"></i>
+                        </div>
+                        <span class="result r-orange">
+                            <i class="fas fa-eye" style="font-size:10px;"></i>
+                            שקיפות תקציבית מלאה
+                        </span>
+                    </div>
+                    <h3 class="font-black mb-4" style="font-size:16px; color:#080f1e;">BI לניהול משאבים</h3>
+                    <div class="mb-3">
+                        <p style="font-size:10px; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px;">האתגר</p>
+                        <p style="color:#475569; font-size:13px; line-height:1.6; margin:0;">
+                            ארגון ממשלתי לא היה לו מבט משולב על הוצאות: דלק, הסעדה, ציוד — כל אחד בטבלה אחרת.
+                        </p>
+                    </div>
+                    <div class="mb-5">
+                        <p style="font-size:10px; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px;">הפתרון</p>
+                        <p style="color:#475569; font-size:13px; line-height:1.6; margin:0;">
+                            דשבורד Power BI מרכזי המחבר את כל המקורות ומאפשר חיתוך לפי מחלקה, תקופה וקטגוריה.
+                        </p>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                        <span class="tag t-orange">Power BI</span>
+                        <span class="tag t-orange">SQL</span>
+                        <span class="tag t-orange">DAX</span>
+                        <span class="tag t-orange">Power Query</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  CONTACT  (dark CTA — matches screen.png)    ║
+     ╚══════════════════════════════════════════════╝ -->
+<section id="contact"
+         style="background:linear-gradient(160deg,#080f1e 0%,#0d2145 55%,#080f1e 100%); padding:80px 0;">
+    <div class="max-w-5xl mx-auto px-5">
+
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <div class="badge-hero mb-4" style="margin:0 auto 16px; width:fit-content;">
+                <i class="fas fa-handshake" style="font-size:11px;"></i>
+                מוכנים לייעל את הארגון שלכם?
+            </div>
+            <h2 class="text-white font-black mb-3" style="font-size:1.9rem;">
+                בואו נדבר על הפרויקט שלכם
+            </h2>
+            <div class="section-line" style="margin:0 auto 14px;"></div>
+            <p style="color:rgba(255,255,255,.55); font-size:14px; max-width:400px; margin:0 auto;">
+                בין אם יש לכם פרויקט ספציפי, שאלה, או סתם רוצים להתייעץ — אני כאן
+            </p>
+        </div>
+
+        <!-- 3 contact cards -->
+        <div class="grid md:grid-cols-3 gap-5 max-w-2xl mx-auto mb-10">
+
+            <a href="mailto:your@email.com" class="contact-card">
+                <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#eff6ff,#dbeafe);
+                            display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
+                    <i class="fas fa-envelope" style="color:#2563eb; font-size:18px;"></i>
+                </div>
+                <div class="font-bold" style="color:#1e293b; font-size:13px; margin-bottom:4px;">אימייל</div>
+                <div style="color:#2563eb; font-size:12px; font-weight:600;">your@email.com</div>
+                <div style="color:#94a3b8; font-size:11px; margin-top:6px;">תגובה תוך 24 שעות</div>
+            </a>
+
+            <a href="tel:+972500000000" class="contact-card">
+                <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#f0fdf4,#dcfce7);
+                            display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
+                    <i class="fas fa-phone" style="color:#16a34a; font-size:18px;"></i>
+                </div>
+                <div class="font-bold" style="color:#1e293b; font-size:13px; margin-bottom:4px;">טלפון</div>
+                <div style="color:#16a34a; font-size:12px; font-weight:600;" dir="ltr">050-000-0000</div>
+                <div style="color:#94a3b8; font-size:11px; margin-top:6px;">זמין ראשון–חמישי</div>
+            </a>
+
+            <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer" class="contact-card">
+                <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#eff6ff,#dbeafe);
+                            display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
+                    <i class="fab fa-linkedin" style="color:#1d4ed8; font-size:20px;"></i>
+                </div>
+                <div class="font-bold" style="color:#1e293b; font-size:13px; margin-bottom:4px;">LinkedIn</div>
+                <div style="color:#2563eb; font-size:12px; font-weight:600;">אריה גולדמן</div>
+                <div style="color:#94a3b8; font-size:11px; margin-top:6px;">חיבור מקצועי</div>
+            </a>
+
+        </div>
+
+        <div class="text-center">
+            <a href="mailto:your@email.com" class="btn-blue" style="font-size:16px; padding:15px 36px;">
+                <i class="fas fa-paper-plane" style="font-size:13px;"></i>
+                שלח הודעה
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  FOOTER                                      ║
+     ╚══════════════════════════════════════════════╝ -->
+<footer style="background:#050b18; border-top:1px solid rgba(255,255,255,.06); padding:24px 0;">
+    <div class="max-w-5xl mx-auto px-5 flex flex-col md:flex-row items-center justify-between gap-3">
+
+        <div class="flex items-center gap-2.5">
+            <div style="width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#1d4ed8);
+                        display:flex;align-items:center;justify-content:center;">
+                <span class="text-white font-black" style="font-size:9px;">ERP</span>
+            </div>
+            <span class="text-white font-semibold" style="font-size:13px;">אריה גולדמן</span>
+        </div>
+
+        <div style="display:flex; gap:20px;">
+            <a href="#about"     style="color:#64748b; font-size:12px; text-decoration:none; transition:color .2s;"
+               onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#64748b'">אודות</a>
+            <a href="#expertise" style="color:#64748b; font-size:12px; text-decoration:none; transition:color .2s;"
+               onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#64748b'">מומחיות</a>
+            <a href="#projects"  style="color:#64748b; font-size:12px; text-decoration:none; transition:color .2s;"
+               onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#64748b'">פרויקטים</a>
+            <a href="#contact"   style="color:#64748b; font-size:12px; text-decoration:none; transition:color .2s;"
+               onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#64748b'">צור קשר</a>
+        </div>
+
+        <p style="color:#374151; font-size:11px;">© 2025 אריה גולדמן — כל הזכויות שמורות</p>
+    </div>
+</footer>
+
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  JAVASCRIPT                                  ║
+     ╚══════════════════════════════════════════════╝ -->
+<script>
+    // Hamburger
+    const ham = document.getElementById('ham');
+    const mobMenu = document.getElementById('mob-menu');
+    ham.addEventListener('click', () => {
+        mobMenu.classList.toggle('hidden');
+        const ic = ham.querySelector('i');
+        ic.classList.toggle('fa-bars');
+        ic.classList.toggle('fa-times');
+    });
+    mobMenu.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+            mobMenu.classList.add('hidden');
+            const ic = ham.querySelector('i');
+            ic.classList.add('fa-bars');
+            ic.classList.remove('fa-times');
+        });
+    });
+
+    // Active nav on scroll
+    const navLinks = document.querySelectorAll('nav .nav-link');
+    const sectionObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                navLinks.forEach(l => {
+                    l.classList.remove('active');
+                    if (l.getAttribute('href') === '#' + e.target.id) l.classList.add('active');
+                });
+            }
+        });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('section[id]').forEach(s => sectionObs.observe(s));
+
+    // Fade-in on scroll
+    const fadeObs = new IntersectionObserver(entries => {
+        entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+                setTimeout(() => e.target.classList.add('show'), i * 75);
+                fadeObs.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fi').forEach(el => fadeObs.observe(el));
+</script>
+
+</body>
+</html>
